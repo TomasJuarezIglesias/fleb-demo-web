@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -67,8 +68,18 @@
   --border: oklch(0.92 0 0);
   --input: oklch(0.92 0 0);
   --ring: oklch(0.85 0.17 85);
-}
+  
+   /* Sidebar */
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--foreground);
 
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+  
+}
 
 .dark {
   --background: oklch(0.38 0.01 270); /* base */
@@ -95,4 +106,24 @@
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.85 0.17 85);
+
+  /* Sidebar */
+  --sidebar: oklch(0.42 0.01 270);        /* un poco más clara que el background */
+  --sidebar-foreground: var(--foreground);
+
+  --sidebar-accent: oklch(0.47 0.02 270); /* hover / active */
+  --sidebar-accent-foreground: var(--foreground);
+
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+  
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
 }
